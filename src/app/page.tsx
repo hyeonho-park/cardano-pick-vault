@@ -24,8 +24,9 @@ export default function HomePage() {
           </p>
         </div>
         <div className="hero-panel" aria-label="MVP flow">
-          <div className="flow-step">Create market</div>
-          <div className="flow-step">Deposit YES / NO</div>
+          <div className="flow-step">Creator opens proposal</div>
+          <div className="flow-step">Sponsor funds prize</div>
+          <div className="flow-step">Deposit into any option</div>
           <div className="flow-step">Oracle resolves</div>
           <div className="flow-step">Claim outcome + draw prize</div>
         </div>

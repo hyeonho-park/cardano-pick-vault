@@ -16,6 +16,7 @@ export interface CreateMarketParams {
   creatorAddress: string;
   marketId: string;
   title: string;
+  outcomeOptionIds: string[];
   closeAtSlot: bigint;
   challengeEndsAtSlot: bigint;
   oraclePkh?: string;
@@ -48,14 +49,14 @@ export class EscrowService {
       creatorPkh,
       oraclePkh: params.oraclePkh || creatorPkh,
       treasuryPkh: params.treasuryPkh || creatorPkh,
-      yesPoolLovelace: 0n,
-      noPoolLovelace: 0n,
+      outcomeOptionIdsHex: params.outcomeOptionIds.map(utf8ToHex),
+      optionPoolsLovelace: params.outcomeOptionIds.map(() => 0n),
       prizePoolLovelace: prizeLovelace,
       ticketCount: 0n,
       closeAtSlot: params.closeAtSlot,
       challengeEndsAtSlot: params.challengeEndsAtSlot,
       status: 'Open',
-      winningOutcome: null,
+      winningOptionIdHex: null,
       randomnessHex: null,
     });
 

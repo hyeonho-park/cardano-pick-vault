@@ -23,7 +23,7 @@ export default async function MarketDetailPage({ params }: MarketDetailPageProps
     notFound();
   }
 
-  const totalPool = market.yesPoolAda + market.noPoolAda;
+  const totalPool = market.outcomeOptions.reduce((sum, option) => sum + option.poolAda, 0);
 
   return (
     <main className="app-shell">
@@ -63,17 +63,14 @@ export default async function MarketDetailPage({ params }: MarketDetailPageProps
             </div>
           </div>
 
-          <div className="pool-row">
-            <div className="pool tall">
-              <span>YES pool</span>
-              <strong>{market.yesPoolAda} ADA</strong>
-              <p>Outcome claim side if oracle finalizes YES.</p>
-            </div>
-            <div className="pool tall">
-              <span>NO pool</span>
-              <strong>{market.noPoolAda} ADA</strong>
-              <p>Outcome claim side if oracle finalizes NO.</p>
-            </div>
+          <div className="outcome-pool-list">
+            {market.outcomeOptions.map((option) => (
+              <div className="pool tall" key={option.id}>
+                <span>{option.label}</span>
+                <strong>{option.poolAda} ADA</strong>
+                <p>Claimable option if oracle finalizes this result.</p>
+              </div>
+            ))}
           </div>
         </article>
 

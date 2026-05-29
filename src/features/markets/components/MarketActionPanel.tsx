@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { PreparedDeposit } from '@/features/escrow/domain';
 import { useWallet } from '@/features/wallet/context/WalletContext';
 import { MarketParticipationService } from '../services/marketParticipationService';
-import type { MarketSummary, OutcomeSide } from '../types';
+import type { MarketSummary, OutcomeOptionId } from '../types';
 
 interface MarketActionPanelProps {
   market: MarketSummary;
@@ -12,10 +12,11 @@ interface MarketActionPanelProps {
 
 export function MarketActionPanel({ market }: MarketActionPanelProps) {
   const { connectedWallet } = useWallet();
-  const [side, setSide] = useState<OutcomeSide>('YES');
+  const firstOptionId = market.outcomeOptions[0]?.id ?? '';
+  const [optionId, setOptionId] = useState<OutcomeOptionId>(firstOptionId);
   const [amountAda, setAmountAda] = useState(10);
   const [randomnessHex, setRandomnessHex] = useState('c0ffee');
-  const [winningOutcome, setWinningOutcome] = useState<OutcomeSide>('YES');
+  const [winningOptionId, setWinningOptionId] = useState<OutcomeOptionId>(firstOptionId);
   const [preparedDeposit, setPreparedDeposit] = useState<PreparedDeposit | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,12 +25,12 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
       MarketParticipationService.previewPrizeDraw(
         {
           marketId: market.id,
-          winningOutcome,
+          winningOptionId,
           randomnessHex,
         },
         market.ticketCount,
       ),
-    [market.id, market.ticketCount, randomnessHex, winningOutcome],
+    [market.id, market.ticketCount, randomnessHex, winningOptionId],
   );
 
   const prepareDeposit = () => {
@@ -43,7 +44,7 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
         MarketParticipationService.prepareDeposit(
           {
             marketId: market.id,
-            side,
+            optionId,
             amountAda,
           },
           connectedWallet.address,
@@ -62,21 +63,17 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
         <h2>Join outcome</h2>
       </div>
 
-      <div className="segmented-control" aria-label="Outcome side">
-        <button
-          className={side === 'YES' ? 'selected' : ''}
-          onClick={() => setSide('YES')}
-          type="button"
-        >
-          YES
-        </button>
-        <button
-          className={side === 'NO' ? 'selected' : ''}
-          onClick={() => setSide('NO')}
-          type="button"
-        >
-          NO
-        </button>
+      <div className="segmented-control dynamic-options" aria-label="Outcome option">
+        {market.outcomeOptions.map((option) => (
+          <button
+            className={optionId === option.id ? 'selected' : ''}
+            key={option.id}
+            onClick={() => setOptionId(option.id)}
+            type="button"
+          >
+            {option.label}
+          </button>
+        ))}
       </div>
 
       <label>
@@ -91,13 +88,13 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
       </label>
 
       <button className="primary-button" onClick={prepareDeposit} type="button">
-        Prepare {side} deposit
+        Prepare deposit
       </button>
 
       {preparedDeposit ? (
         <div className="draft-preview">
           <strong>Deposit draft</strong>
-          <span>{preparedDeposit.side} on {preparedDeposit.marketId}</span>
+          <span>{preparedDeposit.optionId} on {preparedDeposit.marketId}</span>
           <span>{preparedDeposit.amountLovelace.toString()} lovelace</span>
         </div>
       ) : null}
@@ -111,21 +108,17 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
         <h2>Resolve + draw</h2>
       </div>
 
-      <div className="segmented-control" aria-label="Winning outcome">
-        <button
-          className={winningOutcome === 'YES' ? 'selected' : ''}
-          onClick={() => setWinningOutcome('YES')}
-          type="button"
-        >
-          YES wins
-        </button>
-        <button
-          className={winningOutcome === 'NO' ? 'selected' : ''}
-          onClick={() => setWinningOutcome('NO')}
-          type="button"
-        >
-          NO wins
-        </button>
+      <div className="segmented-control dynamic-options" aria-label="Winning outcome">
+        {market.outcomeOptions.map((option) => (
+          <button
+            className={winningOptionId === option.id ? 'selected' : ''}
+            key={option.id}
+            onClick={() => setWinningOptionId(option.id)}
+            type="button"
+          >
+            {option.label}
+          </button>
+        ))}
       </div>
 
       <label>

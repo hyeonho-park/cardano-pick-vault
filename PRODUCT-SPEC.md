@@ -8,15 +8,15 @@ where participation can be rewarded through a sponsor-funded draw.
 The first target audience is DAO and community operators who need:
 
 - conditional payout after a measurable outcome,
-- lightweight YES/NO sentiment or forecast participation,
+- lightweight multi-option sentiment or forecast participation,
 - a transparent participant reward funded by a sponsor,
 - Cardano Preview testnet demos that can later become production-grade flows.
 
 ## Core Flow
 
-1. Creator opens a YES/NO market.
-2. Creator or sponsor locks an optional prize pool.
-3. Participants deposit ADA into YES or NO.
+1. Creator opens a market with two or more outcome options.
+2. Sponsor locks an optional prize pool. The creator may also sponsor the first pool.
+3. Participants deposit ADA into one outcome option.
 4. Each participant receives or is represented by a ticket.
 5. Deposits close at `closeAtSlot`.
 6. Oracle proposes the winning outcome and randomness seed.
@@ -28,7 +28,7 @@ The first target audience is DAO and community operators who need:
 ## Non-Goals For MVP
 
 - No paid lottery tickets.
-- No secondary trading of YES/NO positions.
+- No secondary trading of outcome positions.
 - No order book or AMM.
 - No sports, politics, or real-money public betting launch target.
 - No automated web-data oracle.
@@ -41,21 +41,21 @@ The first target audience is DAO and community operators who need:
 - `creatorPkh`: verification key hash
 - `oraclePkh`: verification key hash
 - `treasuryPkh`: verification key hash
-- `yesPoolLovelace`: integer
-- `noPoolLovelace`: integer
+- `outcomeOptions`: list of option ids as bytes
+- `optionPoolsLovelace`: list of integers aligned with `outcomeOptions`
 - `prizePoolLovelace`: integer
 - `ticketCount`: integer
 - `closeAtSlot`: integer
 - `challengeEndsAtSlot`: integer
 - `status`: open, resolved, finalized, cancelled
-- `winningOutcome`: yes/no/none
+- `winningOption`: option id or none
 - `randomness`: bytes, set only after oracle resolution
 
 ### Ticket Datum
 
 - `marketId`: bytes
 - `ownerPkh`: verification key hash
-- `side`: yes/no
+- `optionId`: selected option id
 - `ticketIndex`: integer
 - `depositLovelace`: integer
 

@@ -1,5 +1,4 @@
 import { Constr, Data } from '@lucid-evolution/lucid';
-import type { OutcomeSide } from '@/features/markets/types';
 
 export type MarketStatus = 'Open' | 'Resolved' | 'Finalized' | 'Cancelled';
 
@@ -8,14 +7,14 @@ export interface MarketDatum {
   creatorPkh: string;
   oraclePkh: string;
   treasuryPkh: string;
-  yesPoolLovelace: bigint;
-  noPoolLovelace: bigint;
+  outcomeOptionIdsHex: string[];
+  optionPoolsLovelace: bigint[];
   prizePoolLovelace: bigint;
   ticketCount: bigint;
   closeAtSlot: bigint;
   challengeEndsAtSlot: bigint;
   status: MarketStatus;
-  winningOutcome: OutcomeSide | null;
+  winningOptionIdHex: string | null;
   randomnessHex: string | null;
 }
 
@@ -26,11 +25,6 @@ const MARKET_STATUS_CONSTRUCTOR: Record<MarketStatus, number> = {
   Cancelled: 3,
 };
 
-const OUTCOME_CONSTRUCTOR: Record<OutcomeSide, number> = {
-  YES: 0,
-  NO: 1,
-};
-
 export function encodeMarketDatum(datum: MarketDatum): string {
   return Data.to(
     new Constr(0, [
@@ -38,14 +32,14 @@ export function encodeMarketDatum(datum: MarketDatum): string {
       datum.creatorPkh,
       datum.oraclePkh,
       datum.treasuryPkh,
-      datum.yesPoolLovelace,
-      datum.noPoolLovelace,
+      datum.outcomeOptionIdsHex,
+      datum.optionPoolsLovelace,
       datum.prizePoolLovelace,
       datum.ticketCount,
       datum.closeAtSlot,
       datum.challengeEndsAtSlot,
       new Constr(MARKET_STATUS_CONSTRUCTOR[datum.status], []),
-      encodeOption(datum.winningOutcome, encodeOutcome),
+      encodeOption(datum.winningOptionIdHex, (optionIdHex) => optionIdHex),
       encodeOption(datum.randomnessHex, (randomnessHex) => randomnessHex),
     ]),
   );
@@ -64,10 +58,6 @@ export function encodeAction(
   }[action];
 
   return Data.to(new Constr(index, []));
-}
-
-function encodeOutcome(outcome: OutcomeSide) {
-  return new Constr(OUTCOME_CONSTRUCTOR[outcome], []);
 }
 
 function encodeOption<T>(value: T | null, encodeSome: (value: T) => Data): Constr<Data> {

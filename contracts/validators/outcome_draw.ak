@@ -3,11 +3,6 @@ use aiken/crypto.{VerificationKeyHash}
 use cardano/script_context.{ScriptContext}
 use cardano/transaction.{OutputReference, Transaction}
 
-pub type Outcome {
-  Yes
-  No
-}
-
 pub type MarketStatus {
   Open
   Resolved
@@ -20,14 +15,14 @@ pub type MarketDatum {
   creator: VerificationKeyHash,
   oracle: VerificationKeyHash,
   treasury: VerificationKeyHash,
-  yes_pool_lovelace: Int,
-  no_pool_lovelace: Int,
+  outcome_options: List<ByteArray>,
+  option_pools_lovelace: List<Int>,
   prize_pool_lovelace: Int,
   ticket_count: Int,
   close_at_slot: Int,
   challenge_ends_at_slot: Int,
   status: MarketStatus,
-  winning_outcome: Option<Outcome>,
+  winning_option: Option<ByteArray>,
   randomness: Option<ByteArray>,
 }
 

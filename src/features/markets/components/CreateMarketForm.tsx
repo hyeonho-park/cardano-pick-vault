@@ -9,6 +9,7 @@ const initialDraft: CreateMarketDraft = {
   title: '',
   description: '',
   category: 'DAO',
+  outcomeLabels: ['Approved', 'Rejected', 'Needs revision'],
   closeAfterDays: 7,
   challengeWindowHours: 24,
   sponsorPrizeAda: 25,
@@ -27,6 +28,7 @@ export function CreateMarketForm() {
       closeAt: `${draft.closeAfterDays} days after create`,
       challenge: `${draft.challengeWindowHours} hour challenge window`,
       prize: `${draft.sponsorPrizeAda} ADA sponsor draw`,
+      outcomes: draft.outcomeLabels.filter((label) => label.trim()).join(' / '),
     }),
     [draft],
   );
@@ -36,6 +38,33 @@ export function CreateMarketForm() {
     setPlan(null);
     setTxHash(null);
     setError(null);
+  }
+
+  function updateOutcomeLabel(index: number, label: string) {
+    updateDraft({
+      ...draft,
+      outcomeLabels: draft.outcomeLabels.map((currentLabel, currentIndex) =>
+        currentIndex === index ? label : currentLabel,
+      ),
+    });
+  }
+
+  function addOutcomeLabel() {
+    updateDraft({
+      ...draft,
+      outcomeLabels: [...draft.outcomeLabels, `Option ${draft.outcomeLabels.length + 1}`],
+    });
+  }
+
+  function removeOutcomeLabel(index: number) {
+    if (draft.outcomeLabels.length <= 2) {
+      return;
+    }
+
+    updateDraft({
+      ...draft,
+      outcomeLabels: draft.outcomeLabels.filter((_, currentIndex) => currentIndex !== index),
+    });
   }
 
   async function handlePrepare() {
@@ -119,6 +148,32 @@ export function CreateMarketForm() {
         />
       </label>
 
+      <div className="field-group">
+        <div className="field-group-header">
+          <span>Outcome options</span>
+          <button className="ghost-button compact-button" type="button" onClick={addOutcomeLabel}>
+            Add option
+          </button>
+        </div>
+        {draft.outcomeLabels.map((label, index) => (
+          <div className="option-editor-row" key={index}>
+            <input
+              value={label}
+              onChange={(event) => updateOutcomeLabel(index, event.target.value)}
+              placeholder={`Option ${index + 1}`}
+            />
+            <button
+              className="secondary-button compact-button"
+              disabled={draft.outcomeLabels.length <= 2}
+              type="button"
+              onClick={() => removeOutcomeLabel(index)}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
+
       <div className="two-column-fields">
         <label>
           <span>Category</span>
@@ -175,6 +230,7 @@ export function CreateMarketForm() {
 
       <div className="draft-preview">
         <strong>Draft preview</strong>
+        <span>{preview.outcomes}</span>
         <span>{preview.closeAt}</span>
         <span>{preview.challenge}</span>
         <span>{preview.prize}</span>
@@ -184,6 +240,7 @@ export function CreateMarketForm() {
         <div className="draft-preview prepared-output">
           <strong>Prepared contract output</strong>
           <span>Market ID: {plan.marketId}</span>
+          <span>Options: {plan.outcomeOptions.map((option) => option.label).join(' / ')}</span>
           <span>Output lovelace: {plan.preparedMarket.outputLovelace.toString()}</span>
           <span>Script hash: {plan.preparedMarket.scriptHash}</span>
           <span>Script address: {plan.preparedMarket.scriptAddress}</span>

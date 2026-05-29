@@ -212,6 +212,13 @@ a {
   margin-top: 16px;
 }
 
+.outcome-pool-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 16px;
+}
+
 .pool,
 .metric {
   background: var(--panel-2);
@@ -315,6 +322,30 @@ label span {
   font-weight: 700;
 }
 
+.field-group {
+  display: grid;
+  gap: 8px;
+}
+
+.field-group-header,
+.option-editor-row {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.field-group-header span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.compact-button {
+  min-height: 36px;
+  padding: 7px 10px;
+}
+
 input,
 select,
 textarea {
@@ -341,6 +372,10 @@ textarea {
   padding: 4px;
 }
 
+.segmented-control.dynamic-options {
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+}
+
 .segmented-control button {
   background: transparent;
   border: 0;
@@ -350,6 +385,8 @@ textarea {
   font: inherit;
   font-weight: 800;
   min-height: 38px;
+  overflow-wrap: anywhere;
+  padding: 0 8px;
 }
 
 .segmented-control .selected {
@@ -484,7 +521,9 @@ textarea {
   }
 
   .form-actions,
-  .two-column-fields {
+  .two-column-fields,
+  .field-group-header,
+  .option-editor-row {
     grid-template-columns: 1fr;
   }
 }

@@ -44,6 +44,18 @@
     "Int": {
       "dataType": "integer"
     },
+    "List<ByteArray>": {
+      "dataType": "list",
+      "items": {
+        "$ref": "#/definitions/ByteArray"
+      }
+    },
+    "List<Int>": {
+      "dataType": "list",
+      "items": {
+        "$ref": "#/definitions/Int"
+      }
+    },
     "Option<ByteArray>": {
       "title": "Option",
       "anyOf": [
@@ -55,29 +67,6 @@
           "fields": [
             {
               "$ref": "#/definitions/ByteArray"
-            }
-          ]
-        },
-        {
-          "title": "None",
-          "description": "Nothing.",
-          "dataType": "constructor",
-          "index": 1,
-          "fields": []
-        }
-      ]
-    },
-    "Option<outcome_draw/Outcome>": {
-      "title": "Option",
-      "anyOf": [
-        {
-          "title": "Some",
-          "description": "An optional value.",
-          "dataType": "constructor",
-          "index": 0,
-          "fields": [
-            {
-              "$ref": "#/definitions/outcome_draw~1Outcome"
             }
           ]
         },
@@ -160,12 +149,12 @@
               "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
             },
             {
-              "title": "yes_pool_lovelace",
-              "$ref": "#/definitions/Int"
+              "title": "outcome_options",
+              "$ref": "#/definitions/List<ByteArray>"
             },
             {
-              "title": "no_pool_lovelace",
-              "$ref": "#/definitions/Int"
+              "title": "option_pools_lovelace",
+              "$ref": "#/definitions/List<Int>"
             },
             {
               "title": "prize_pool_lovelace",
@@ -188,8 +177,8 @@
               "$ref": "#/definitions/outcome_draw~1MarketStatus"
             },
             {
-              "title": "winning_outcome",
-              "$ref": "#/definitions/Option<outcome_draw~1Outcome>"
+              "title": "winning_option",
+              "$ref": "#/definitions/Option<ByteArray>"
             },
             {
               "title": "randomness",
@@ -224,23 +213,6 @@
           "title": "Cancelled",
           "dataType": "constructor",
           "index": 3,
-          "fields": []
-        }
-      ]
-    },
-    "outcome_draw/Outcome": {
-      "title": "Outcome",
-      "anyOf": [
-        {
-          "title": "Yes",
-          "dataType": "constructor",
-          "index": 0,
-          "fields": []
-        },
-        {
-          "title": "No",
-          "dataType": "constructor",
-          "index": 1,
           "fields": []
         }
       ]

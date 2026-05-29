@@ -1,4 +1,4 @@
-import type { DepositDraft, OutcomeSide, ResolutionDraft } from '@/features/markets/types';
+import type { DepositDraft, OutcomeOptionId, ResolutionDraft } from '@/features/markets/types';
 
 export const LOVELACE_PER_ADA = 1_000_000n;
 
@@ -14,14 +14,14 @@ export interface MarketDatumDraft {
 export interface TicketDatumDraft {
   marketIdHex: string;
   ownerPkh: string;
-  side: OutcomeSide;
+  optionId: OutcomeOptionId;
   ticketIndex: bigint;
   depositLovelace: bigint;
 }
 
 export interface PreparedDeposit {
   marketId: string;
-  side: DepositDraft['side'];
+  optionId: DepositDraft['optionId'];
   ownerAddress: string;
   amountAda: number;
   amountLovelace: bigint;
@@ -47,7 +47,7 @@ export function buildTicketDraft(input: {
   return {
     marketIdHex: utf8ToHex(input.deposit.marketId),
     ownerPkh: input.ownerPkh,
-    side: input.deposit.side,
+    optionId: input.deposit.optionId,
     ticketIndex: input.ticketIndex,
     depositLovelace: adaToLovelace(input.deposit.amountAda),
   };
@@ -61,7 +61,7 @@ export function calculateWinningTicketIndex(
     throw new Error('Ticket count must be greater than zero.');
   }
 
-  const seed = `${resolution.marketId}:${resolution.winningOutcome}:${resolution.randomnessHex}`;
+  const seed = `${resolution.marketId}:${resolution.winningOptionId}:${resolution.randomnessHex}`;
   let hash = 0;
 
   for (let index = 0; index < seed.length; index += 1) {

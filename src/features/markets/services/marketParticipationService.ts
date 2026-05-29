@@ -20,7 +20,7 @@ export class MarketParticipationService {
 
     return {
       marketId: deposit.marketId,
-      side: deposit.side,
+      optionId: deposit.optionId,
       ownerAddress,
       amountAda: deposit.amountAda,
       amountLovelace,

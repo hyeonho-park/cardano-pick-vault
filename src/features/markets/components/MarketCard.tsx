@@ -5,9 +5,8 @@ interface MarketCardProps {
 }
 
 export function MarketCard({ market }: MarketCardProps) {
-  const totalPool = market.yesPoolAda + market.noPoolAda;
-  const yesPercent = totalPool === 0 ? 0 : Math.round((market.yesPoolAda / totalPool) * 100);
-  const noPercent = 100 - yesPercent;
+  const totalPool = market.outcomeOptions.reduce((sum, option) => sum + option.poolAda, 0);
+  const visibleOptions = market.outcomeOptions.slice(0, 3);
 
   return (
     <article className="market-card">
@@ -19,17 +18,18 @@ export function MarketCard({ market }: MarketCardProps) {
       <h3>{market.title}</h3>
       <p>{market.description}</p>
 
-      <div className="pool-row">
-        <div className="pool">
-          <span>YES pool</span>
-          <strong>{market.yesPoolAda} ADA</strong>
-          <span>{yesPercent}% implied</span>
-        </div>
-        <div className="pool">
-          <span>NO pool</span>
-          <strong>{market.noPoolAda} ADA</strong>
-          <span>{noPercent}% implied</span>
-        </div>
+      <div className="outcome-pool-list">
+        {visibleOptions.map((option) => {
+          const percent = totalPool === 0 ? 0 : Math.round((option.poolAda / totalPool) * 100);
+
+          return (
+            <div className="pool" key={option.id}>
+              <span>{option.label}</span>
+              <strong>{option.poolAda} ADA</strong>
+              <span>{percent}% pool share</span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="metric-row">

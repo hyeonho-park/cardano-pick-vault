@@ -1,5 +1,5 @@
 import type { WalletApi } from '@lucid-evolution/lucid';
-import type { CreateMarketDraft } from '@/features/markets/types';
+import type { CreateMarketDraft, OutcomeOption } from '@/features/markets/types';
 import {
   type PreparedMarket,
   type TransactionResult,
@@ -21,6 +21,7 @@ export interface MarketCreationSubmitCommand extends MarketCreationCommand {
 export interface MarketCreationPlan {
   marketId: string;
   title: string;
+  outcomeOptions: OutcomeOption[];
   closeAtSlot: bigint;
   challengeEndsAtSlot: bigint;
   preparedMarket: PreparedMarket;
@@ -38,6 +39,7 @@ export class MarketCreationService {
     }
 
     const marketId = buildMarketId(command.draft.title);
+    const outcomeOptions = buildOutcomeOptions(command.draft.outcomeLabels);
     const closeAtSlot = estimateFutureSlot(command.draft.closeAfterDays * SECONDS_PER_DAY);
     const challengeEndsAtSlot = closeAtSlot
       + BigInt(command.draft.challengeWindowHours * SECONDS_PER_HOUR);
@@ -45,12 +47,14 @@ export class MarketCreationService {
     return {
       marketId,
       title: command.draft.title.trim(),
+      outcomeOptions,
       closeAtSlot,
       challengeEndsAtSlot,
       preparedMarket: await prepareMarket({
         creatorAddress: command.creatorAddress,
         marketId,
         title: command.draft.title.trim(),
+        outcomeOptionIds: outcomeOptions.map((option) => option.id),
         closeAtSlot,
         challengeEndsAtSlot,
         sponsorPrizeAda: command.draft.sponsorPrizeAda,
@@ -64,6 +68,7 @@ export class MarketCreationService {
       creatorAddress: command.creatorAddress,
       marketId: command.plan.marketId,
       title: command.plan.title,
+      outcomeOptionIds: command.plan.outcomeOptions.map((option) => option.id),
       closeAtSlot: command.plan.closeAtSlot,
       challengeEndsAtSlot: command.plan.challengeEndsAtSlot,
       sponsorPrizeAda: command.draft.sponsorPrizeAda,
@@ -83,6 +88,10 @@ function assertDraftIsValid(draft: CreateMarketDraft): void {
     throw new Error('판정 기준 설명을 입력해주세요.');
   }
 
+  if (buildOutcomeOptions(draft.outcomeLabels).length < 2) {
+    throw new Error('선택지는 최소 2개 이상 필요합니다.');
+  }
+
   if (!Number.isFinite(draft.sponsorPrizeAda) || draft.sponsorPrizeAda < 0) {
     throw new Error('스폰서 보상 ADA는 0 이상이어야 합니다.');
   }
@@ -96,15 +105,37 @@ function assertDraftIsValid(draft: CreateMarketDraft): void {
   }
 }
 
+function buildOutcomeOptions(labels: string[]): OutcomeOption[] {
+  const seen = new Set<string>();
+
+  return labels
+    .map((label) => label.trim())
+    .filter(Boolean)
+    .map((label, index) => {
+      const baseId = slugify(label) || `option-${index + 1}`;
+      const id = seen.has(baseId) ? `${baseId}-${index + 1}` : baseId;
+      seen.add(id);
+
+      return {
+        id,
+        label,
+        poolAda: 0,
+      };
+    });
+}
+
 function buildMarketId(title: string): string {
-  const slug = title
+  const slug = slugify(title).slice(0, 48);
+
+  return `${slug || 'market'}-${Date.now().toString(36)}`;
+}
+
+function slugify(value: string): string {
+  return value
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9가-힣]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 48);
-
-  return `${slug || 'market'}-${Date.now().toString(36)}`;
+    .replace(/^-+|-+$/g, '');
 }
 
 function estimateFutureSlot(secondsFromNow: number): bigint {
