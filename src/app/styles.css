@@ -49,6 +49,12 @@ a {
   margin: 0;
 }
 
+.topbar-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
 .eyebrow {
   color: var(--accent);
   font-size: 12px;
@@ -367,6 +373,73 @@ textarea {
   grid-template-columns: 1fr 1fr;
 }
 
+.wallet-panel {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-width: min(420px, 100%);
+  padding: 10px;
+}
+
+.wallet-panel.compact {
+  color: var(--muted);
+  min-width: 160px;
+}
+
+.wallet-panel > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.wallet-panel strong {
+  font-size: 13px;
+}
+
+.wallet-panel span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wallet-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.wallet-list .secondary-button {
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.wallet-list .secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.inline-error {
+  background: transparent;
+  border: 0;
+  color: var(--danger);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  grid-column: 1 / -1;
+  padding: 0;
+  text-align: left;
+}
+
+.panel-error {
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
 @media (max-width: 900px) {
   .hero,
   .market-grid,
@@ -384,7 +457,9 @@ textarea {
 
   .topbar,
   .section-header,
-  .card-actions {
+  .card-actions,
+  .topbar-actions,
+  .wallet-panel {
     align-items: stretch;
     flex-direction: column;
   }

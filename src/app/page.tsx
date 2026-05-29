@@ -1,5 +1,6 @@
 import { MarketBoard } from '@/features/markets/components/MarketBoard';
 import { sampleMarkets } from '@/features/markets/sample-data';
+import { WalletConnect } from '@/features/wallet/components/WalletConnect';
 
 export default function HomePage() {
   return (
@@ -9,9 +10,7 @@ export default function HomePage() {
           <p className="eyebrow">Cardano Preview MVP</p>
           <h1>Outcome Draw Escrow</h1>
         </div>
-        <a className="ghost-button" href="#markets">
-          Markets
-        </a>
+        <WalletConnect />
       </header>
 
       <section className="hero">

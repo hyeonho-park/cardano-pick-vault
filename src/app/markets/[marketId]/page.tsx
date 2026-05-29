@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { MarketActionPanel } from '@/features/markets/components/MarketActionPanel';
 import { sampleMarkets } from '@/features/markets/sample-data';
+import { WalletConnect } from '@/features/wallet/components/WalletConnect';
 
 interface MarketDetailPageProps {
   params: Promise<{
@@ -31,9 +32,12 @@ export default async function MarketDetailPage({ params }: MarketDetailPageProps
           <p className="eyebrow">{market.category}</p>
           <h1>{market.title}</h1>
         </div>
-        <a className="ghost-button" href="/">
-          Back
-        </a>
+        <div className="topbar-actions">
+          <a className="ghost-button" href="/">
+            Back
+          </a>
+          <WalletConnect />
+        </div>
       </header>
 
       <section className="detail-layout">

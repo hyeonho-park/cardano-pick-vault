@@ -1,4 +1,5 @@
 import { CreateMarketForm } from '@/features/markets/components/CreateMarketForm';
+import { WalletConnect } from '@/features/wallet/components/WalletConnect';
 
 export default function NewMarketPage() {
   return (
@@ -8,9 +9,12 @@ export default function NewMarketPage() {
           <p className="eyebrow">Market setup</p>
           <h1>Create outcome escrow</h1>
         </div>
-        <a className="ghost-button" href="/">
-          Back
-        </a>
+        <div className="topbar-actions">
+          <a className="ghost-button" href="/">
+            Back
+          </a>
+          <WalletConnect />
+        </div>
       </header>
 
       <section className="form-layout">

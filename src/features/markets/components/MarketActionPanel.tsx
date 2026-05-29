@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { calculateWinningTicketIndex } from '@/features/escrow/domain';
+import { EscrowService, type PreparedDeposit } from '@/features/escrow/escrowService';
+import { useWallet } from '@/features/wallet/context/WalletContext';
 import type { MarketSummary, OutcomeSide } from '../types';
 
 interface MarketActionPanelProps {
@@ -9,14 +10,17 @@ interface MarketActionPanelProps {
 }
 
 export function MarketActionPanel({ market }: MarketActionPanelProps) {
+  const { connectedWallet } = useWallet();
   const [side, setSide] = useState<OutcomeSide>('YES');
   const [amountAda, setAmountAda] = useState(10);
   const [randomnessHex, setRandomnessHex] = useState('c0ffee');
   const [winningOutcome, setWinningOutcome] = useState<OutcomeSide>('YES');
+  const [preparedDeposit, setPreparedDeposit] = useState<PreparedDeposit | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const winningTicketIndex = useMemo(
     () =>
-      calculateWinningTicketIndex(
+      EscrowService.previewPrizeDraw(
         {
           marketId: market.id,
           winningOutcome,
@@ -26,6 +30,29 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
       ),
     [market.id, market.ticketCount, randomnessHex, winningOutcome],
   );
+
+  const prepareDeposit = () => {
+    if (!connectedWallet) {
+      setError('먼저 지갑을 연결해주세요.');
+      return;
+    }
+
+    try {
+      setPreparedDeposit(
+        EscrowService.prepareDeposit(
+          {
+            marketId: market.id,
+            side,
+            amountAda,
+          },
+          connectedWallet.address,
+        ),
+      );
+      setError(null);
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : 'Deposit draft 생성 실패');
+    }
+  };
 
   return (
     <aside className="action-panel">
@@ -62,9 +89,19 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
         />
       </label>
 
-      <button className="primary-button" type="button">
+      <button className="primary-button" onClick={prepareDeposit} type="button">
         Prepare {side} deposit
       </button>
+
+      {preparedDeposit ? (
+        <div className="draft-preview">
+          <strong>Deposit draft</strong>
+          <span>{preparedDeposit.side} on {preparedDeposit.marketId}</span>
+          <span>{preparedDeposit.amountLovelace.toString()} lovelace</span>
+        </div>
+      ) : null}
+
+      {error ? <p className="panel-error">{error}</p> : null}
 
       <div className="panel-divider" />
 
@@ -101,7 +138,7 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
 
       <div className="draft-preview">
         <strong>Prize winner preview</strong>
-        <span>Ticket #{winningTicketIndex}</span>
+        <span>Ticket #{winningTicketIndex.winningTicketIndex}</span>
         <span>{amountAda} ADA draft deposit</span>
       </div>
     </aside>

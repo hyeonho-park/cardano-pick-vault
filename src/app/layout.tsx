@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { WalletProvider } from '@/features/wallet/components/WalletProvider';
 import './styles.css';
 
 export const metadata: Metadata = {
@@ -13,7 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <WalletProvider>{children}</WalletProvider>
+      </body>
     </html>
   );
 }
