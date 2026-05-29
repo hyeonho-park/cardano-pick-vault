@@ -1,6 +1,7 @@
 import type { WalletApi } from '@lucid-evolution/lucid';
 import { getCardanoNetworkConfig } from '@/shared/config/cardano';
 import type { AvailableWallet, ConnectedWallet } from '../types';
+import { normalizeAddress } from '../utils/address';
 import { SUPPORTED_WALLETS } from '../walletDefinitions';
 
 interface BrowserCardanoWallet {
@@ -71,7 +72,9 @@ export class WalletService {
     return {
       key: walletKey,
       displayName: definition?.displayName ?? wallet.name ?? walletKey,
-      address: pickDisplayAddress(usedAddresses, unusedAddresses, changeAddress),
+      address: await normalizeAddress(
+        pickDisplayAddress(usedAddresses, unusedAddresses, changeAddress),
+      ),
       balanceAda: lovelaceCborToAda(balance),
       networkId,
       api,

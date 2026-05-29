@@ -22,8 +22,8 @@ export default function NewMarketPage() {
           <p className="eyebrow">Sponsor-funded draw</p>
           <h2>시장 조건과 보상 풀을 먼저 고정합니다.</h2>
           <p>
-            MVP에서는 생성 폼을 typed draft로만 관리합니다. 다음 단계에서 이
-            draft를 Lucid Evolution transaction builder에 연결합니다.
+            생성 폼은 market draft만 관리하고, datum 인코딩과 Lucid Evolution
+            transaction builder는 escrow 서비스 경계 뒤에서 처리합니다.
           </p>
         </div>
         <CreateMarketForm />

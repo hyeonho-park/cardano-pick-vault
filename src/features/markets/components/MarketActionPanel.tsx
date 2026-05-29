@@ -1,8 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { EscrowService, type PreparedDeposit } from '@/features/escrow/escrowService';
+import type { PreparedDeposit } from '@/features/escrow/domain';
 import { useWallet } from '@/features/wallet/context/WalletContext';
+import { MarketParticipationService } from '../services/marketParticipationService';
 import type { MarketSummary, OutcomeSide } from '../types';
 
 interface MarketActionPanelProps {
@@ -20,7 +21,7 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
 
   const winningTicketIndex = useMemo(
     () =>
-      EscrowService.previewPrizeDraw(
+      MarketParticipationService.previewPrizeDraw(
         {
           marketId: market.id,
           winningOutcome,
@@ -39,7 +40,7 @@ export function MarketActionPanel({ market }: MarketActionPanelProps) {
 
     try {
       setPreparedDeposit(
-        EscrowService.prepareDeposit(
+        MarketParticipationService.prepareDeposit(
           {
             marketId: market.id,
             side,

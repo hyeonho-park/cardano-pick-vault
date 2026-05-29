@@ -78,6 +78,13 @@ a {
   padding: 10px 14px;
 }
 
+.ghost-button:disabled,
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .primary-button {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
@@ -365,6 +372,18 @@ textarea {
 
 .draft-preview span {
   color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.prepared-output span {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
 }
 
 .two-column-fields {
@@ -462,5 +481,10 @@ textarea {
   .wallet-panel {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .form-actions,
+  .two-column-fields {
+    grid-template-columns: 1fr;
   }
 }

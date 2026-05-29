@@ -1,0 +1,249 @@
+{
+  "preamble": {
+    "title": "hyeonho/outcome-draw-escrow",
+    "description": "Aiken contracts for Outcome Draw Escrow",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.22+39d6b04"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "outcome_draw.outcome_draw.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/outcome_draw~1MarketDatum"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/outcome_draw~1Action"
+        }
+      },
+      "compiledCode": "59027801010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028cc004c038c030dd500148c03cc040c040c040c040c040c040c040c04000644646600200200644b30010018a508acc004cdc79bae30120010038a518998010011809800a01c40452300f301030103010301030103010301030103010301000198059baa007488888c966002600e00513375e98103d879800030033012375400d1598009805801456600266ebd300103d879800030033012375400d10018a50404115980099b874801000a2b30013375e98103d87a800030033012375400d10018a50404115980099b874801800a266ebd300103d87b800030033012375400d15980099b874802000a266ebd300103d87b800030033012375400d15980099baf4c0103d87c800030033012375400d159800998021bac3005301237540146eb8c050c054c048dd50034528c4cc010dd6180298091baa00a375c6028602a602a602a60246ea8019010452820204040808101020204040660066eb0c010c044dd50049bae3013301430143011375400a8b201498059baa0079807001a444b300130040028acc004c03cdd5005400e2c80822b300130080028acc004c03cdd5005400e2c80822b30013370e90020014566002601e6ea802a00716404115980099b874801800a2b3001300f37540150038b20208acc004cdc3a401000515980098079baa00a801c59010456600266e1d200a0028acc004c03cdd5005400e2c80822c806900d201a4034806900d0c030c034004dc3a400060126ea800e29410070c01c004c00cdd5003c52689b2b200201",
+      "hash": "93757606f144e797464c254c059ec7bcfc296ebf4aa6251d3b903da0"
+    },
+    {
+      "title": "outcome_draw.outcome_draw.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "59027801010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028cc004c038c030dd500148c03cc040c040c040c040c040c040c040c04000644646600200200644b30010018a508acc004cdc79bae30120010038a518998010011809800a01c40452300f301030103010301030103010301030103010301000198059baa007488888c966002600e00513375e98103d879800030033012375400d1598009805801456600266ebd300103d879800030033012375400d10018a50404115980099b874801000a2b30013375e98103d87a800030033012375400d10018a50404115980099b874801800a266ebd300103d87b800030033012375400d15980099b874802000a266ebd300103d87b800030033012375400d15980099baf4c0103d87c800030033012375400d159800998021bac3005301237540146eb8c050c054c048dd50034528c4cc010dd6180298091baa00a375c6028602a602a602a60246ea8019010452820204040808101020204040660066eb0c010c044dd50049bae3013301430143011375400a8b201498059baa0079807001a444b300130040028acc004c03cdd5005400e2c80822b300130080028acc004c03cdd5005400e2c80822b30013370e90020014566002601e6ea802a00716404115980099b874801800a2b3001300f37540150038b20208acc004cdc3a401000515980098079baa00a801c59010456600266e1d200a0028acc004c03cdd5005400e2c80822c806900d201a4034806900d0c030c034004dc3a400060126ea800e29410070c01c004c00cdd5003c52689b2b200201",
+      "hash": "93757606f144e797464c254c059ec7bcfc296ebf4aa6251d3b903da0"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "dataType": "bytes"
+    },
+    "Int": {
+      "dataType": "integer"
+    },
+    "Option<ByteArray>": {
+      "title": "Option",
+      "anyOf": [
+        {
+          "title": "Some",
+          "description": "An optional value.",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/ByteArray"
+            }
+          ]
+        },
+        {
+          "title": "None",
+          "description": "Nothing.",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "Option<outcome_draw/Outcome>": {
+      "title": "Option",
+      "anyOf": [
+        {
+          "title": "Some",
+          "description": "An optional value.",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "$ref": "#/definitions/outcome_draw~1Outcome"
+            }
+          ]
+        },
+        {
+          "title": "None",
+          "description": "Nothing.",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "outcome_draw/Action": {
+      "title": "Action",
+      "anyOf": [
+        {
+          "title": "Deposit",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Resolve",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        },
+        {
+          "title": "Finalize",
+          "dataType": "constructor",
+          "index": 2,
+          "fields": []
+        },
+        {
+          "title": "ClaimOutcome",
+          "dataType": "constructor",
+          "index": 3,
+          "fields": []
+        },
+        {
+          "title": "ClaimPrize",
+          "dataType": "constructor",
+          "index": 4,
+          "fields": []
+        },
+        {
+          "title": "RefundTreasury",
+          "dataType": "constructor",
+          "index": 5,
+          "fields": []
+        }
+      ]
+    },
+    "outcome_draw/MarketDatum": {
+      "title": "MarketDatum",
+      "anyOf": [
+        {
+          "title": "MarketDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "market_id",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "creator",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "oracle",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "treasury",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "yes_pool_lovelace",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "no_pool_lovelace",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "prize_pool_lovelace",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "ticket_count",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "close_at_slot",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "challenge_ends_at_slot",
+              "$ref": "#/definitions/Int"
+            },
+            {
+              "title": "status",
+              "$ref": "#/definitions/outcome_draw~1MarketStatus"
+            },
+            {
+              "title": "winning_outcome",
+              "$ref": "#/definitions/Option<outcome_draw~1Outcome>"
+            },
+            {
+              "title": "randomness",
+              "$ref": "#/definitions/Option<ByteArray>"
+            }
+          ]
+        }
+      ]
+    },
+    "outcome_draw/MarketStatus": {
+      "title": "MarketStatus",
+      "anyOf": [
+        {
+          "title": "Open",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "Resolved",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        },
+        {
+          "title": "Finalized",
+          "dataType": "constructor",
+          "index": 2,
+          "fields": []
+        },
+        {
+          "title": "Cancelled",
+          "dataType": "constructor",
+          "index": 3,
+          "fields": []
+        }
+      ]
+    },
+    "outcome_draw/Outcome": {
+      "title": "Outcome",
+      "anyOf": [
+        {
+          "title": "Yes",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "No",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useWallet } from '@/features/wallet/context/WalletContext';
+import type { MarketCreationPlan } from '../services/marketCreationService';
 import type { CreateMarketDraft } from '../types';
 
 const initialDraft: CreateMarketDraft = {
@@ -13,7 +15,12 @@ const initialDraft: CreateMarketDraft = {
 };
 
 export function CreateMarketForm() {
+  const { connectedWallet } = useWallet();
   const [draft, setDraft] = useState<CreateMarketDraft>(initialDraft);
+  const [plan, setPlan] = useState<MarketCreationPlan | null>(null);
+  const [txHash, setTxHash] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const preview = useMemo(
     () => ({
@@ -24,13 +31,80 @@ export function CreateMarketForm() {
     [draft],
   );
 
+  function updateDraft(nextDraft: CreateMarketDraft) {
+    setDraft(nextDraft);
+    setPlan(null);
+    setTxHash(null);
+    setError(null);
+  }
+
+  async function handlePrepare() {
+    setError(null);
+    setTxHash(null);
+
+    if (!connectedWallet) {
+      setPlan(null);
+      setError('Preview 지갑을 먼저 연결해주세요.');
+      return;
+    }
+
+    try {
+      const { MarketCreationService } = await import('../services/marketCreationService');
+      const nextPlan = await MarketCreationService.buildPlan({
+        creatorAddress: connectedWallet.address,
+        draft,
+      });
+
+      setPlan(nextPlan);
+    } catch (nextError) {
+      setPlan(null);
+      setError(nextError instanceof Error ? nextError.message : '시장 생성 준비에 실패했습니다.');
+    }
+  }
+
+  async function handleSubmit() {
+    setError(null);
+    setTxHash(null);
+
+    if (!connectedWallet) {
+      setError('Preview 지갑을 먼저 연결해주세요.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const { MarketCreationService } = await import('../services/marketCreationService');
+      const activePlan = plan
+        ?? await MarketCreationService.buildPlan({
+          creatorAddress: connectedWallet.address,
+          draft,
+        });
+
+      setPlan(activePlan);
+
+      const result = await MarketCreationService.submit({
+        walletApi: connectedWallet.api,
+        creatorAddress: connectedWallet.address,
+        draft,
+        plan: activePlan,
+      });
+
+      setTxHash(result.txHash);
+    } catch (nextError) {
+      setError(nextError instanceof Error ? nextError.message : 'Preview 트랜잭션 제출에 실패했습니다.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <form className="form-card">
       <label>
         <span>Title</span>
         <input
           value={draft.title}
-          onChange={(event) => setDraft({ ...draft, title: event.target.value })}
+          onChange={(event) => updateDraft({ ...draft, title: event.target.value })}
           placeholder="Will proposal X reach quorum?"
         />
       </label>
@@ -39,7 +113,7 @@ export function CreateMarketForm() {
         <span>Description</span>
         <textarea
           value={draft.description}
-          onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+          onChange={(event) => updateDraft({ ...draft, description: event.target.value })}
           placeholder="Define the measurable outcome and resolution source."
           rows={5}
         />
@@ -50,7 +124,7 @@ export function CreateMarketForm() {
           <span>Category</span>
           <select
             value={draft.category}
-            onChange={(event) => setDraft({ ...draft, category: event.target.value })}
+            onChange={(event) => updateDraft({ ...draft, category: event.target.value })}
           >
             <option>DAO</option>
             <option>Open Source</option>
@@ -67,7 +141,7 @@ export function CreateMarketForm() {
             type="number"
             value={draft.sponsorPrizeAda}
             onChange={(event) =>
-              setDraft({ ...draft, sponsorPrizeAda: Number(event.target.value) })
+              updateDraft({ ...draft, sponsorPrizeAda: Number(event.target.value) })
             }
           />
         </label>
@@ -81,7 +155,7 @@ export function CreateMarketForm() {
             type="number"
             value={draft.closeAfterDays}
             onChange={(event) =>
-              setDraft({ ...draft, closeAfterDays: Number(event.target.value) })
+              updateDraft({ ...draft, closeAfterDays: Number(event.target.value) })
             }
           />
         </label>
@@ -93,7 +167,7 @@ export function CreateMarketForm() {
             type="number"
             value={draft.challengeWindowHours}
             onChange={(event) =>
-              setDraft({ ...draft, challengeWindowHours: Number(event.target.value) })
+              updateDraft({ ...draft, challengeWindowHours: Number(event.target.value) })
             }
           />
         </label>
@@ -106,9 +180,38 @@ export function CreateMarketForm() {
         <span>{preview.prize}</span>
       </div>
 
-      <button className="primary-button" type="button">
-        Prepare transaction
-      </button>
+      {plan ? (
+        <div className="draft-preview prepared-output">
+          <strong>Prepared contract output</strong>
+          <span>Market ID: {plan.marketId}</span>
+          <span>Output lovelace: {plan.preparedMarket.outputLovelace.toString()}</span>
+          <span>Script hash: {plan.preparedMarket.scriptHash}</span>
+          <span>Script address: {plan.preparedMarket.scriptAddress}</span>
+        </div>
+      ) : null}
+
+      {txHash ? (
+        <div className="draft-preview prepared-output">
+          <strong>Submitted</strong>
+          <span>Tx hash: {txHash}</span>
+        </div>
+      ) : null}
+
+      {error ? <p className="panel-error">{error}</p> : null}
+
+      <div className="form-actions">
+        <button className="secondary-button" type="button" onClick={() => void handlePrepare()}>
+          Prepare transaction
+        </button>
+        <button
+          className="primary-button"
+          disabled={isSubmitting}
+          type="button"
+          onClick={() => void handleSubmit()}
+        >
+          {isSubmitting ? 'Submitting...' : 'Create on Preview'}
+        </button>
+      </div>
     </form>
   );
 }

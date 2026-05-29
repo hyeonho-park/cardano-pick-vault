@@ -19,6 +19,18 @@ export interface TicketDatumDraft {
   depositLovelace: bigint;
 }
 
+export interface PreparedDeposit {
+  marketId: string;
+  side: DepositDraft['side'];
+  ownerAddress: string;
+  amountAda: number;
+  amountLovelace: bigint;
+}
+
+export interface PrizeDrawPreview {
+  winningTicketIndex: number;
+}
+
 export function adaToLovelace(ada: number): bigint {
   if (!Number.isFinite(ada) || ada <= 0) {
     throw new Error('ADA amount must be a positive finite number.');
@@ -60,5 +72,7 @@ export function calculateWinningTicketIndex(
 }
 
 export function utf8ToHex(value: string): string {
-  return Buffer.from(value, 'utf8').toString('hex');
+  return Array.from(new TextEncoder().encode(value))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
 }
