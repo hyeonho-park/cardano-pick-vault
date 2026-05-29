@@ -1,0 +1,391 @@
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --panel: #191b1f;
+  --panel-2: #20242a;
+  --text: #f4f1ea;
+  --muted: #a9b0ba;
+  --line: #343941;
+  --accent: #8fc7b5;
+  --accent-strong: #f2c14e;
+  --danger: #ee6c4d;
+  --ok: #9bd67d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 28px;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0 30px;
+}
+
+.topbar h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.ghost-button,
+.primary-button,
+.secondary-button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+}
+
+.primary-button {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #17130a;
+}
+
+.secondary-button {
+  background: var(--panel-2);
+}
+
+.ghost-button {
+  background: transparent;
+}
+
+.hero {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  padding: 46px 0 34px;
+}
+
+.hero h2 {
+  font-size: clamp(34px, 6vw, 72px);
+  line-height: 1;
+  margin: 0 0 18px;
+  max-width: 860px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 760px;
+}
+
+.hero-panel {
+  align-self: stretch;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.flow-step {
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  min-height: 58px;
+  padding: 14px;
+}
+
+.section-header {
+  align-items: end;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0 18px;
+}
+
+.section-header h2 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.section-header p {
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.market-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.market-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  padding: 18px;
+}
+
+.market-card h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 12px 0 10px;
+}
+
+.market-card p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.market-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 9px;
+}
+
+.pool-row,
+.metric-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+}
+
+.pool,
+.metric {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.pool span,
+.metric span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.pool strong,
+.metric strong {
+  display: block;
+  font-size: 18px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.card-actions a {
+  flex: 1;
+}
+
+.detail-layout,
+.form-layout {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  padding-top: 32px;
+}
+
+.form-layout {
+  align-items: start;
+}
+
+.form-layout h2 {
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+
+.form-layout p,
+.detail-main > p,
+.pool p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detail-main,
+.action-panel,
+.form-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.detail-main {
+  min-height: 520px;
+}
+
+.detail-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tall {
+  min-height: 150px;
+}
+
+.action-panel,
+.form-card {
+  display: grid;
+  gap: 16px;
+}
+
+.action-panel h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+}
+
+label span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  min-height: 42px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.segmented-control {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+}
+
+.segmented-control button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  min-height: 38px;
+}
+
+.segmented-control .selected {
+  background: var(--accent);
+  color: #07110d;
+}
+
+.panel-divider {
+  border-top: 1px solid var(--line);
+}
+
+.draft-preview {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.draft-preview span {
+  color: var(--muted);
+}
+
+.two-column-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .market-grid,
+  .detail-layout,
+  .form-layout,
+  .detail-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .topbar,
+  .section-header,
+  .card-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
