@@ -62,20 +62,13 @@ export class WalletService {
       throw new Error(`${expectedNetwork.network} 네트워크로 전환해주세요.`);
     }
 
-    const [usedAddresses, unusedAddresses, changeAddress, balance] = await Promise.all([
-      api.getUsedAddresses(),
-      api.getUnusedAddresses(),
-      api.getChangeAddress(),
-      api.getBalance(),
-    ]);
+    const [address, balance] = await Promise.all([readDisplayAddress(api), api.getBalance()]);
 
     return {
       key: walletKey,
       displayName: definition?.displayName ?? wallet.name ?? walletKey,
-      address: await normalizeAddress(
-        pickDisplayAddress(usedAddresses, unusedAddresses, changeAddress),
-      ),
-      balanceAda: lovelaceCborToAda(balance),
+      address,
+      balanceAda: await lovelaceCborToAda(balance),
       networkId,
       api,
     };
@@ -87,30 +80,55 @@ export class WalletService {
   }
 }
 
-function pickDisplayAddress(
-  usedAddresses: string[],
-  unusedAddresses: string[],
-  changeAddress: string,
-): string {
-  const address = usedAddresses[0] ?? unusedAddresses[0] ?? changeAddress;
+async function readDisplayAddress(api: WalletApi): Promise<string> {
+  const [changeAddress, unusedAddresses, usedAddresses] = await Promise.all([
+    safeWalletRead(() => api.getChangeAddress(), ''),
+    safeWalletRead(() => api.getUnusedAddresses(), []),
+    safeWalletRead(() => api.getUsedAddresses(), []),
+  ]);
+
+  const address = [changeAddress, ...unusedAddresses, ...usedAddresses].find(Boolean);
 
   if (!address) {
-    throw new Error('지갑 주소를 찾을 수 없습니다.');
+    throw new Error(
+      '지갑에서 주소를 아직 제공하지 않았습니다. Lace의 Receive 화면에서 주소를 생성한 뒤 다시 연결해주세요.',
+    );
   }
 
-  return address;
+  return normalizeAddress(address);
 }
 
-function lovelaceCborToAda(balance: string): string {
-  const lovelace = parseLovelace(balance);
-  return (Number(lovelace) / 1_000_000).toFixed(6);
+async function safeWalletRead<T>(read: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await read();
+  } catch {
+    return fallback;
+  }
 }
 
-function parseLovelace(value: string): bigint {
+async function lovelaceCborToAda(balance: string): Promise<string> {
+  const lovelace = await parseLovelace(balance);
+  return formatLovelace(lovelace);
+}
+
+async function parseLovelace(value: string): Promise<bigint> {
   if (!value) {
     return 0n;
   }
 
+  try {
+    const { CML } = await import('@lucid-evolution/lucid');
+    const parsedValue = CML.Value.from_cbor_hex(value);
+    const lovelace = parsedValue.coin();
+    parsedValue.free();
+
+    return lovelace;
+  } catch {
+    return parseLegacyLovelace(value);
+  }
+}
+
+function parseLegacyLovelace(value: string): bigint {
   if (value.startsWith('1b') && value.length === 18) {
     return BigInt(`0x${value.slice(2)}`);
   }
@@ -124,4 +142,11 @@ function parseLovelace(value: string): bigint {
   }
 
   return 0n;
+}
+
+function formatLovelace(lovelace: bigint): string {
+  const ada = lovelace / 1_000_000n;
+  const fraction = (lovelace % 1_000_000n).toString().padStart(6, '0');
+
+  return `${ada}.${fraction}`;
 }
