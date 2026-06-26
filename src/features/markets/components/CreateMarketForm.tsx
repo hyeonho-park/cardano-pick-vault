@@ -12,6 +12,7 @@ const initialDraft: CreateMarketDraft = {
   outcomeLabels: ['Approved', 'Rejected', 'Needs revision'],
   closeAfterDays: 7,
   challengeWindowHours: 24,
+  oracleSeedHex: 'c0ffee',
   sponsorPrizeAda: 25,
 };
 
@@ -27,6 +28,7 @@ export function CreateMarketForm() {
     () => ({
       closeAt: `${draft.closeAfterDays} days after create`,
       challenge: `${draft.challengeWindowHours} hour challenge window`,
+      commitment: `Commitment seed: ${draft.oracleSeedHex}`,
       prize: `${draft.sponsorPrizeAda} ADA sponsor draw`,
       outcomes: draft.outcomeLabels.filter((label) => label.trim()).join(' / '),
     }),
@@ -120,6 +122,7 @@ export function CreateMarketForm() {
       });
 
       setTxHash(result.txHash);
+
     } catch (nextError) {
       setError(nextError instanceof Error ? nextError.message : 'Preview 트랜잭션 제출에 실패했습니다.');
     } finally {
@@ -228,11 +231,21 @@ export function CreateMarketForm() {
         </label>
       </div>
 
+      <label>
+        <span>Oracle seed hex</span>
+        <input
+          value={draft.oracleSeedHex}
+          onChange={(event) => updateDraft({ ...draft, oracleSeedHex: event.target.value })}
+          placeholder="c0ffee"
+        />
+      </label>
+
       <div className="draft-preview">
         <strong>Draft preview</strong>
         <span>{preview.outcomes}</span>
         <span>{preview.closeAt}</span>
         <span>{preview.challenge}</span>
+        <span>{preview.commitment}</span>
         <span>{preview.prize}</span>
       </div>
 
@@ -242,6 +255,7 @@ export function CreateMarketForm() {
           <span>Market ID: {plan.marketId}</span>
           <span>Options: {plan.outcomeOptions.map((option) => option.label).join(' / ')}</span>
           <span>Output lovelace: {plan.preparedMarket.outputLovelace.toString()}</span>
+          <span>Randomness commitment: {plan.randomnessCommitmentHex}</span>
           <span>Script hash: {plan.preparedMarket.scriptHash}</span>
           <span>Script address: {plan.preparedMarket.scriptAddress}</span>
         </div>
@@ -251,6 +265,11 @@ export function CreateMarketForm() {
         <div className="draft-preview prepared-output">
           <strong>Submitted</strong>
           <span>Tx hash: {txHash}</span>
+          {plan ? (
+            <a className="secondary-button compact-button" href={`/markets/${plan.marketId}`}>
+              Open created market
+            </a>
+          ) : null}
         </div>
       ) : null}
 

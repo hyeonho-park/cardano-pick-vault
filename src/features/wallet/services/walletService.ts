@@ -62,7 +62,8 @@ export class WalletService {
       throw new Error(`${expectedNetwork.network} 네트워크로 전환해주세요.`);
     }
 
-    const [address, balance] = await Promise.all([readDisplayAddress(api), api.getBalance()]);
+    const address = await readDisplayAddress(api);
+    const balance = await api.getBalance();
 
     return {
       key: walletKey,
@@ -81,11 +82,9 @@ export class WalletService {
 }
 
 async function readDisplayAddress(api: WalletApi): Promise<string> {
-  const [changeAddress, unusedAddresses, usedAddresses] = await Promise.all([
-    safeWalletRead(() => api.getChangeAddress(), ''),
-    safeWalletRead(() => api.getUnusedAddresses(), []),
-    safeWalletRead(() => api.getUsedAddresses(), []),
-  ]);
+  const changeAddress = await safeWalletRead(() => api.getChangeAddress(), '');
+  const unusedAddresses = await safeWalletRead(() => api.getUnusedAddresses(), []);
+  const usedAddresses = await safeWalletRead(() => api.getUsedAddresses(), []);
 
   const address = [changeAddress, ...unusedAddresses, ...usedAddresses].find(Boolean);
 

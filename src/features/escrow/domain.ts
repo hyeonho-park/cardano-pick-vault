@@ -1,4 +1,5 @@
 import type { DepositDraft, OutcomeOptionId, ResolutionDraft } from '@/features/markets/types';
+import { blake2b } from '@noble/hashes/blake2b';
 
 export const LOVELACE_PER_ADA = 1_000_000n;
 
@@ -61,18 +62,57 @@ export function calculateWinningTicketIndex(
     throw new Error('Ticket count must be greater than zero.');
   }
 
-  const seed = `${resolution.marketId}:${resolution.winningOptionId}:${resolution.randomnessHex}`;
-  let hash = 0;
+  const seed = concatBytes(hexToBytes(utf8ToHex(resolution.marketId)), hexToBytes(resolution.randomnessHex));
+  const digest = blake2b(seed, { dkLen: 32 });
+  const winner = bytesToBigInt(digest) % BigInt(ticketCount);
 
-  for (let index = 0; index < seed.length; index += 1) {
-    hash = (hash * 31 + seed.charCodeAt(index)) >>> 0;
-  }
-
-  return hash % ticketCount;
+  return Number(winner);
 }
 
 export function utf8ToHex(value: string): string {
   return Array.from(new TextEncoder().encode(value))
     .map((byte) => byte.toString(16).padStart(2, '0'))
     .join('');
+}
+
+export function hexToUtf8(value: string): string {
+  const bytes = value.match(/.{1,2}/g)?.map((byte) => Number.parseInt(byte, 16)) ?? [];
+  return new TextDecoder().decode(new Uint8Array(bytes));
+}
+
+export function hashRandomnessHex(randomnessHex: string): string {
+  return bytesToHex(blake2b(hexToBytes(randomnessHex), { dkLen: 32 }));
+}
+
+export function normalizeHex(value: string): string {
+  const normalized = value.trim().toLowerCase();
+
+  if (!/^[0-9a-f]+$/.test(normalized) || normalized.length % 2 !== 0) {
+    throw new Error('Randomness seed must be an even-length hex string.');
+  }
+
+  return normalized;
+}
+
+export function bytesToHex(bytes: Uint8Array): string {
+  return Array.from(bytes)
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function concatBytes(left: Uint8Array, right: Uint8Array): Uint8Array {
+  const result = new Uint8Array(left.length + right.length);
+  result.set(left);
+  result.set(right, left.length);
+  return result;
+}
+
+function hexToBytes(hex: string): Uint8Array {
+  const normalized = normalizeHex(hex);
+  const bytes = normalized.match(/.{1,2}/g)?.map((byte) => Number.parseInt(byte, 16)) ?? [];
+  return new Uint8Array(bytes);
+}
+
+function bytesToBigInt(bytes: Uint8Array): bigint {
+  return bytes.reduce((value, byte) => (value << 8n) + BigInt(byte), 0n);
 }

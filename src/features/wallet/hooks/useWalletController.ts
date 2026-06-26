@@ -4,8 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { WalletService } from '../services/walletService';
 import type { AvailableWallet, ConnectedWallet, WalletState } from '../types';
 
-const STORAGE_KEY = 'outcome-draw-escrow-wallet';
-
 export interface WalletController extends WalletState {
   availableWallets: AvailableWallet[];
   connectWallet: (walletKey: string) => Promise<void>;
@@ -43,7 +41,6 @@ export function useWalletController(): WalletController {
 
     try {
       const connectedWallet = await WalletService.connect(walletKey);
-      localStorage.setItem(STORAGE_KEY, walletKey);
       setState((previousState) => ({
         ...previousState,
         isConnecting: false,
@@ -59,7 +56,6 @@ export function useWalletController(): WalletController {
   }, []);
 
   const disconnectWallet = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
     setState((previousState) => ({
       ...previousState,
       connectedWallet: null,
@@ -89,28 +85,6 @@ export function useWalletController(): WalletController {
   const clearError = useCallback(() => {
     setState((previousState) => ({ ...previousState, error: null }));
   }, []);
-
-  useEffect(() => {
-    if (!state.isClient || state.connectedWallet) {
-      return;
-    }
-
-    const savedWalletKey = localStorage.getItem(STORAGE_KEY);
-
-    if (!savedWalletKey) {
-      return;
-    }
-
-    WalletService.isWalletEnabled(savedWalletKey)
-      .then((isEnabled) => {
-        if (isEnabled) {
-          void connectWallet(savedWalletKey);
-        }
-      })
-      .catch(() => {
-        localStorage.removeItem(STORAGE_KEY);
-      });
-  }, [connectWallet, state.connectedWallet, state.isClient]);
 
   return {
     ...state,

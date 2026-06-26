@@ -50,14 +50,17 @@ The first target audience is DAO and community operators who need:
 - `status`: open, resolved, finalized, cancelled
 - `winningOption`: option id or none
 - `randomness`: bytes, set only after oracle resolution
+- `outcomeClaimedLovelace`: integer
+- `prizeClaimed`: 0 or 1
+- `tickets`: datum-level ticket ledger
 
 ### Ticket Datum
 
-- `marketId`: bytes
 - `ownerPkh`: verification key hash
 - `optionId`: selected option id
-- `ticketIndex`: integer
 - `depositLovelace`: integer
+- `outcomeClaimed`: 0 or 1
+- `prizeClaimed`: 0 or 1
 
 ## Randomness Policy
 
@@ -76,5 +79,40 @@ beacon.
 - Sponsor-funded prizes only; participants do not buy prize-only tickets.
 - Every prize winner must be a legitimate participant.
 - Oracle key hash is fixed in the market datum.
-- Resolution seed must be included in the finalized market state.
-- Unclaimed prize can be refunded to treasury after an expiry window.
+- Resolution uses commit-reveal randomness: the market stores
+  `blake2b_256(randomness)` at creation and the oracle reveals the seed during
+  resolution.
+- Cancelled markets refund participant deposits by ticket before treasury can
+  recover the sponsor prize.
+
+## Implementation Status
+
+The current repo supports real Preview transactions for create, multi-option
+deposit, resolve, finalize, outcome claim, prize claim, cancel, ticket refund,
+and treasury prize refund. The current Aiken validator enforces datum shape,
+role signatures, explicit state transitions, continuation outputs, ADA
+preservation/increase checks, datum-level ticket ownership, pro-rata winning
+outcome claims, last-claim dust capture, deterministic sponsor-prize winner
+verification, POSIX-ms close/challenge windows, and commit-reveal randomness.
+
+It is still an MVP rather than a production escrow:
+
+- ticket ownership is stored in the market datum rather than minted as
+  independent transferable position UTxOs,
+- fully paid-out markets are shown from verified Preview receipt seeds in the
+  MVP app, but production discovery still requires an indexer/history layer once
+  the final script UTxO is consumed,
+- Lace browser UI still needs a full hardened-flow pass.
+
+History API boundary:
+
+- `GET /api/markets/history`
+- `GET /api/markets/history/:marketId`
+
+The current implementation serves verified Preview receipts from a seed module.
+It does not use local browser storage. Production should replace that seed with
+an indexer-backed DB while preserving the API shape.
+
+Latest Preview smoke test completed on `preview-ticket-dustsafe-20260604-1`.
+The final chain state has no remaining script UTxO after dev2/dev5 claimed
+the 14 ADA outcome pool pro-rata and dev4 claimed the 25 ADA sponsor prize.

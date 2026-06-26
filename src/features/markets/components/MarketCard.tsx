@@ -47,9 +47,19 @@ export function MarketCard({ market }: MarketCardProps) {
         <a className="primary-button" href={`/markets/${market.id}`}>
           Open
         </a>
-        <a className="secondary-button" href={`/markets/${market.id}?action=deposit`}>
-          Deposit
-        </a>
+        {market.status === 'open' ? (
+          <a className="secondary-button" href={`/markets/${market.id}?action=deposit`}>
+            Deposit
+          </a>
+        ) : market.status === 'completed' ? (
+          <a className="secondary-button" href={`/markets/${market.id}`}>
+            View receipt
+          </a>
+        ) : (
+          <a className="secondary-button" href={`/markets/${market.id}`}>
+            Open details
+          </a>
+        )}
       </div>
     </article>
   );

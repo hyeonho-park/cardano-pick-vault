@@ -6,6 +6,7 @@ import {
   createMarket,
   prepareMarket,
 } from '@/features/escrow/escrowService';
+import { hashRandomnessHex, normalizeHex } from '@/features/escrow/domain';
 
 export interface MarketCreationCommand {
   walletApi?: WalletApi;
@@ -24,11 +25,13 @@ export interface MarketCreationPlan {
   outcomeOptions: OutcomeOption[];
   closeAtSlot: bigint;
   challengeEndsAtSlot: bigint;
+  oracleSeedHex: string;
+  randomnessCommitmentHex: string;
   preparedMarket: PreparedMarket;
 }
 
-const SECONDS_PER_DAY = 86_400;
-const SECONDS_PER_HOUR = 3_600;
+const MS_PER_DAY = 86_400_000;
+const MS_PER_HOUR = 3_600_000;
 
 export class MarketCreationService {
   static async buildPlan(command: MarketCreationCommand): Promise<MarketCreationPlan> {
@@ -40,9 +43,11 @@ export class MarketCreationService {
 
     const marketId = buildMarketId(command.draft.title);
     const outcomeOptions = buildOutcomeOptions(command.draft.outcomeLabels);
-    const closeAtSlot = estimateFutureSlot(command.draft.closeAfterDays * SECONDS_PER_DAY);
+    const oracleSeedHex = normalizeHex(command.draft.oracleSeedHex);
+    const randomnessCommitmentHex = hashRandomnessHex(oracleSeedHex);
+    const closeAtSlot = estimateFutureUnixTime(command.draft.closeAfterDays * MS_PER_DAY);
     const challengeEndsAtSlot = closeAtSlot
-      + BigInt(command.draft.challengeWindowHours * SECONDS_PER_HOUR);
+      + BigInt(command.draft.challengeWindowHours * MS_PER_HOUR);
 
     return {
       marketId,
@@ -50,6 +55,8 @@ export class MarketCreationService {
       outcomeOptions,
       closeAtSlot,
       challengeEndsAtSlot,
+      oracleSeedHex,
+      randomnessCommitmentHex,
       preparedMarket: await prepareMarket({
         creatorAddress: command.creatorAddress,
         marketId,
@@ -57,6 +64,7 @@ export class MarketCreationService {
         outcomeOptionIds: outcomeOptions.map((option) => option.id),
         closeAtSlot,
         challengeEndsAtSlot,
+        randomnessCommitmentHex,
         sponsorPrizeAda: command.draft.sponsorPrizeAda,
       }),
     };
@@ -71,6 +79,7 @@ export class MarketCreationService {
       outcomeOptionIds: command.plan.outcomeOptions.map((option) => option.id),
       closeAtSlot: command.plan.closeAtSlot,
       challengeEndsAtSlot: command.plan.challengeEndsAtSlot,
+      randomnessCommitmentHex: command.plan.randomnessCommitmentHex,
       sponsorPrizeAda: command.draft.sponsorPrizeAda,
     });
   }
@@ -103,6 +112,8 @@ function assertDraftIsValid(draft: CreateMarketDraft): void {
   if (!Number.isInteger(draft.challengeWindowHours) || draft.challengeWindowHours < 1) {
     throw new Error('챌린지 윈도우는 최소 1시간이어야 합니다.');
   }
+
+  normalizeHex(draft.oracleSeedHex);
 }
 
 function buildOutcomeOptions(labels: string[]): OutcomeOption[] {
@@ -138,6 +149,6 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function estimateFutureSlot(secondsFromNow: number): bigint {
-  return BigInt(Math.floor(Date.now() / 1000) + secondsFromNow);
+function estimateFutureUnixTime(msFromNow: number): bigint {
+  return BigInt(Date.now() + msFromNow);
 }

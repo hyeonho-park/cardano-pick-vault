@@ -1,0 +1,21 @@
+services:
+  postgres:
+    build:
+      context: ./docker/postgres
+    container_name: outcome-draw-escrow-postgres
+    environment:
+      POSTGRES_DB: outcome_draw_escrow
+      POSTGRES_USER: outcome
+      POSTGRES_PASSWORD: outcome
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outcome -d outcome_draw_escrow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "54329:5432"
+    volumes:
+      - outcome_draw_escrow_pgdata:/var/lib/postgresql/data
+
+volumes:
+  outcome_draw_escrow_pgdata:

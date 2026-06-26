@@ -1,6 +1,6 @@
 export type OutcomeOptionId = string;
 
-export type MarketStatus = 'open' | 'closed' | 'resolved' | 'finalized';
+export type MarketStatus = 'open' | 'closed' | 'resolved' | 'finalized' | 'completed';
 
 export interface OutcomeOption {
   id: OutcomeOptionId;
@@ -18,6 +18,31 @@ export interface MarketSummary {
   outcomeOptions: OutcomeOption[];
   prizePoolAda: number;
   ticketCount: number;
+  winningOptionId?: OutcomeOptionId;
+  randomnessHex?: string;
+}
+
+export interface MarketTransactionReceipt {
+  label: string;
+  txHash: string;
+  participant?: string;
+  amountAda?: number;
+}
+
+export interface CompletedMarketReceipt extends MarketSummary {
+  status: 'completed';
+  scriptAddress: string;
+  settlement: 'paid-out' | 'refunded';
+  chainState: string;
+  verifiedAt: string;
+  transactions: MarketTransactionReceipt[];
+}
+
+export type MarketHistorySource = 'verified-preview-seed' | 'indexer-db';
+
+export interface MarketHistorySnapshot {
+  receipts: CompletedMarketReceipt[];
+  source: MarketHistorySource;
 }
 
 export interface CreateMarketDraft {
@@ -27,6 +52,7 @@ export interface CreateMarketDraft {
   outcomeLabels: string[];
   closeAfterDays: number;
   challengeWindowHours: number;
+  oracleSeedHex: string;
   sponsorPrizeAda: number;
 }
 

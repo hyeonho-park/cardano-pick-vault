@@ -417,6 +417,42 @@ textarea {
   font-size: 12px;
 }
 
+.receipt-list {
+  display: grid;
+  gap: 10px;
+}
+
+.receipt-list h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.receipt-row {
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(140px, 0.35fr) minmax(0, 1fr);
+  padding: 12px;
+}
+
+.receipt-row > div {
+  display: grid;
+  gap: 4px;
+}
+
+.receipt-row span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.receipt-row > span {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
 .form-actions {
   display: grid;
   gap: 10px;
@@ -501,6 +537,7 @@ textarea {
   .market-grid,
   .detail-layout,
   .form-layout,
+  .receipt-row,
   .detail-metrics {
     grid-template-columns: 1fr;
   }

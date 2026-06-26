@@ -1,0 +1,126 @@
+[
+  {
+    "id": "preview-resolve-hardened-20260604-3",
+    "title": "Hardened resolve/finalize/claim Preview receipt",
+    "description": "Actual Preview flow that resolved one deposited outcome, finalized the market, paid the winning outcome pool, and paid the sponsor prize.",
+    "category": "Preview receipt",
+    "status": "completed",
+    "closeAt": "Closed and paid out on Preview",
+    "outcomeOptions": [
+      { "id": "yes", "label": "Yes", "poolAda": 2 },
+      { "id": "no", "label": "No", "poolAda": 0 }
+    ],
+    "prizePoolAda": 5,
+    "ticketCount": 1,
+    "winningOptionId": "yes",
+    "randomnessHex": "c0ffee",
+    "scriptAddress": "addr_test1wqjn4s72rke84rp22fmth2yhulslfvmz89dugdphdue3flsdn77nn",
+    "settlement": "paid-out",
+    "chainState": "No script UTxO remains after outcome and prize claims.",
+    "verifiedAt": "2026-06-04",
+    "transactions": [
+      {
+        "label": "Create market",
+        "txHash": "4e4500ad55e29cd5a81ddf4cc180dfe5f7b1c516f2b0270a3a58e5c69100be37"
+      },
+      {
+        "label": "Deposit",
+        "txHash": "77c586d1922b69931186ea693a1ead5291a3e5310b3a95c5b19198c0390ddf2f",
+        "participant": "dev2",
+        "amountAda": 2
+      },
+      {
+        "label": "Resolve outcome",
+        "txHash": "c6aafb862c72e5810a756c96b1a09b33deb960db46f65dee380dd558f8905f8d"
+      },
+      {
+        "label": "Finalize market",
+        "txHash": "0349a77296a778d26a7051af6d6cdffbfe64d3f3b5ea0e875c0508048bf98e05"
+      },
+      {
+        "label": "Claim winning outcome",
+        "txHash": "22fb78d9e8e57b7f949b4c20c6bbde67c89caf065a01f4b7743db6ebe5a1a55e",
+        "participant": "dev2",
+        "amountAda": 2
+      },
+      {
+        "label": "Claim draw prize",
+        "txHash": "3cdc9c651580fb12e40353ce0d5590d65dbc773f9fa27ef5a4ef0cfd75d9f487",
+        "participant": "dev2",
+        "amountAda": 5
+      }
+    ]
+  },
+  {
+    "id": "preview-hardened-20260604-1",
+    "title": "Hardened cancel/refund Preview receipt",
+    "description": "Actual Preview flow that cancelled an open market, refunded every participant ticket, and returned the sponsor prize to treasury.",
+    "category": "Preview receipt",
+    "status": "completed",
+    "closeAt": "Cancelled and refunded on Preview",
+    "outcomeOptions": [
+      { "id": "yes", "label": "Yes", "poolAda": 0 },
+      { "id": "no", "label": "No", "poolAda": 0 }
+    ],
+    "prizePoolAda": 0,
+    "ticketCount": 4,
+    "scriptAddress": "addr_test1wqjn4s72rke84rp22fmth2yhulslfvmz89dugdphdue3flsdn77nn",
+    "settlement": "refunded",
+    "chainState": "No script UTxO remains after deposits and sponsor prize were refunded.",
+    "verifiedAt": "2026-06-04",
+    "transactions": [
+      {
+        "label": "Create market",
+        "txHash": "3e1b3c92de8d92d69ee8a6189a9fdcfbad83b6edf170d6bcfe04e56109c1bd56"
+      },
+      {
+        "label": "Deposit",
+        "txHash": "d9622e8b4a1f9912f4be9c1186cbebec8b4d7cc754d9561e94420dcd6d2cdf00",
+        "participant": "dev2"
+      },
+      {
+        "label": "Deposit",
+        "txHash": "13e997e09adc986496c2e51cd09e19557e20d28c5a1710fc5e63face30dc0ea0",
+        "participant": "dev3"
+      },
+      {
+        "label": "Deposit",
+        "txHash": "e594221162c3c2f42817a0568aeb8570e6bb1e1e5f1b4f16dbf20040ebced2be",
+        "participant": "dev4"
+      },
+      {
+        "label": "Deposit",
+        "txHash": "7ecced2031b869b6c919b4f85c013d5c5e6782a26707dcd26ffb4429a7678f65",
+        "participant": "dev5"
+      },
+      {
+        "label": "Cancel market",
+        "txHash": "f5e461df29adb580ccd2d8d835fe48e0278e282dcbcd9a9561ca2b766d725ad4"
+      },
+      {
+        "label": "Refund ticket",
+        "txHash": "67d57d6466dc238490cd836e022b1cc04beb758dac39ecf2aad74a937462415d",
+        "participant": "dev2"
+      },
+      {
+        "label": "Refund ticket",
+        "txHash": "93b680471b55a9ff989aa8d4316ee8d0cb20563d369cdb2e976cc27e0b1d651a",
+        "participant": "dev3"
+      },
+      {
+        "label": "Refund ticket",
+        "txHash": "0343ce3b3fb642416bc3f7fc62d69a39317dbc4b5d5ee6bb216b6f9e448d3b0a",
+        "participant": "dev4"
+      },
+      {
+        "label": "Refund ticket",
+        "txHash": "6871cbac2338cf53d926e83d4c4c9adbc38f422842563e88e02fcd576d554c82",
+        "participant": "dev5"
+      },
+      {
+        "label": "Refund treasury",
+        "txHash": "336f7c3d003da8f9ea70861f6d54d78e2313fb7757e7ceec7f9888f7c67ceca6"
+      }
+    ]
+  }
+]
