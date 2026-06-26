@@ -1,6 +1,6 @@
 # Contracts
 
-This folder is the Aiken project for Outcome Draw Escrow.
+This folder is the Aiken project for Cardano Pick Vault.
 
 The validator fixes the market datum/redeemer shape and enforces the core
 single-UTxO state machine used by the Preview MVP.

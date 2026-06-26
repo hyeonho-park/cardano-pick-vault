@@ -3,7 +3,7 @@ import { WalletProvider } from '@/features/wallet/components/WalletProvider';
 import './styles.css';
 
 export const metadata: Metadata = {
-  title: 'Outcome Draw Escrow',
+  title: 'Cardano Pick Vault',
   description: 'Cardano outcome escrow with sponsor-funded participation rewards',
 };
 

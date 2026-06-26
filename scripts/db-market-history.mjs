@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
-const DEFAULT_DATABASE_URL = 'postgresql://outcome:outcome@localhost:54329/outcome_draw_escrow';
+const DEFAULT_DATABASE_URL = 'postgresql://outcome:outcome@localhost:54329/cardano_pick_vault';
 const LOVELACE_PER_ADA = 1_000_000n;
 const { Pool } = pg;
 

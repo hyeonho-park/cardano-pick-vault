@@ -1,7 +1,7 @@
 {
   "preamble": {
-    "title": "hyeonho/outcome-draw-escrow",
-    "description": "Aiken contracts for Outcome Draw Escrow",
+    "title": "hyeonho-park/cardano-pick-vault",
+    "description": "Aiken contracts for Cardano Pick Vault",
     "version": "0.0.0",
     "plutusVersion": "v3",
     "compiler": {

@@ -453,7 +453,7 @@ async function fundDevWallets(context) {
   const tx = await txBuilder
     .attachMetadata(674, {
       action: 'fund-dev-wallets',
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       targets: underfundedTargets.map((target) => target.label),
     })
     .complete();
@@ -511,7 +511,7 @@ async function createMarket(context, input) {
     .pay.ToContract(context.scriptAddress, { kind: 'inline', value: datum }, { lovelace: outputLovelace })
     .attachMetadata(674, {
       action: 'create-market',
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       options: input.options,
       prizeLovelace: prizeLovelace.toString(),
@@ -602,7 +602,7 @@ async function deposit(context, input) {
     .attachMetadata(674, {
       action: 'deposit',
       amountLovelace: amountLovelace.toString(),
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       optionId: input.optionId,
       wallet: input.walletLabel,
@@ -657,7 +657,7 @@ async function resolveMarket(context, input) {
     .validTo(toUnixTime(beforeBoundary(datum.challengeEndsAtSlot)))
     .attachMetadata(674, {
       action: 'resolve-market',
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       randomnessHex,
       winningOptionId: input.winningOptionId,
@@ -697,7 +697,7 @@ async function finalizeMarket(context, input) {
     .validFrom(toUnixTime(afterBoundary(datum.challengeEndsAtSlot)))
     .attachMetadata(674, {
       action: 'finalize-market',
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       wallet: input.walletLabel,
     })
@@ -737,7 +737,7 @@ async function cancelMarket(context, input) {
     .validFrom(toUnixTime(afterBoundary(datum.closeAtSlot)))
     .attachMetadata(674, {
       action: 'cancel-market',
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       wallet: input.walletLabel,
     })
@@ -955,7 +955,7 @@ async function claimPayout(context, input) {
   const tx = await txBuilder
     .attachMetadata(674, {
       action: input.metadataAction ?? defaultMetadataAction(input.action),
-      app: 'outcome-draw-escrow',
+      app: 'cardano-pick-vault',
       marketId: input.marketId,
       payoutLovelace: input.payoutLovelace.toString(),
       ...(typeof input.action === 'object' ? { ticketIndex: String(input.action.ticketIndex) } : {}),

@@ -1,10 +1,10 @@
-# Outcome Draw Escrow
+# Cardano Pick Vault
 
 Cardano 기반 결과 에스크로와 참여자 추첨 보상을 결합한 MVP입니다.
 
 ## Product Shape
 
-Outcome Draw Escrow는 Polymarket 스타일의 결과 기반 예치 흐름을 작게 가져오되,
+Cardano Pick Vault는 Polymarket 스타일의 결과 기반 예치 흐름을 작게 가져오되,
 paid lottery가 아니라 sponsor-funded participation prize draw로 설계합니다.
 
 - 사용자는 여러 outcome option 중 하나에 참여합니다.
@@ -49,7 +49,7 @@ pnpm db:status
 The local DB defaults to:
 
 ```bash
-DATABASE_URL=postgresql://outcome:outcome@localhost:54329/outcome_draw_escrow
+DATABASE_URL=postgresql://outcome:outcome@localhost:54329/cardano_pick_vault
 MARKET_HISTORY_STORE=database
 ```
 

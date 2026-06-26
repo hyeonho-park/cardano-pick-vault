@@ -1,8 +1,8 @@
-# Outcome Draw Escrow MVP Spec
+# Cardano Pick Vault MVP Spec
 
 ## Positioning
 
-Outcome Draw Escrow is not a lottery app. It is a community outcome escrow
+Cardano Pick Vault is not a lottery app. It is a community outcome escrow
 where participation can be rewarded through a sponsor-funded draw.
 
 The first target audience is DAO and community operators who need:

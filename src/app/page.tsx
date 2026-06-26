@@ -8,7 +8,7 @@ export default function HomePage() {
       <header className="topbar">
         <div>
           <p className="eyebrow">Cardano Preview MVP</p>
-          <h1>Outcome Draw Escrow</h1>
+          <h1>Cardano Pick Vault</h1>
         </div>
         <WalletConnect />
       </header>

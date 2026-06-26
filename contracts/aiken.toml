@@ -1,13 +1,13 @@
-name = "hyeonho/outcome-draw-escrow"
+name = "hyeonho-park/cardano-pick-vault"
 version = "0.0.0"
 compiler = "v1.1.21"
 plutus = "v3"
 license = "Apache-2.0"
-description = "Aiken contracts for Outcome Draw Escrow"
+description = "Aiken contracts for Cardano Pick Vault"
 
 [repository]
 user = "hyeonho-park"
-project = "outcome-draw-escrow"
+project = "cardano-pick-vault"
 platform = "github"
 
 [[dependencies]]

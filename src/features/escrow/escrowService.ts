@@ -135,7 +135,7 @@ export class EscrowService {
         },
       )
       .attachMetadata(674, {
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         action: 'create-market',
         marketId: params.marketId,
         title: params.title,
@@ -212,7 +212,7 @@ export class EscrowService {
       .attachMetadata(674, {
         action: 'deposit',
         amountLovelace: lovelace.toString(),
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.deposit.marketId,
         optionId: params.deposit.optionId,
       })
@@ -266,7 +266,7 @@ export class EscrowService {
       .validTo(toUnixTime(beforeBoundary(datum.challengeEndsAtSlot)))
       .attachMetadata(674, {
         action: 'resolve-market',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.resolution.marketId,
         randomnessHex,
         winningOptionId: params.resolution.winningOptionId,
@@ -304,7 +304,7 @@ export class EscrowService {
       .validFrom(toUnixTime(afterBoundary(datum.challengeEndsAtSlot)))
       .attachMetadata(674, {
         action: 'finalize-market',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
       })
       .complete();
@@ -357,7 +357,7 @@ export class EscrowService {
       },
       metadata: {
         action: 'claim-outcome',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
         payoutLovelace: payoutLovelace.toString(),
       },
@@ -401,7 +401,7 @@ export class EscrowService {
       },
       metadata: {
         action: 'claim-prize',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
         payoutLovelace: payoutLovelace.toString(),
       },
@@ -438,7 +438,7 @@ export class EscrowService {
       .validFrom(toUnixTime(afterBoundary(datum.closeAtSlot)))
       .attachMetadata(674, {
         action: 'cancel-market',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
       })
       .complete();
@@ -469,7 +469,7 @@ export class EscrowService {
       },
       metadata: {
         action: 'refund-treasury',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
         payoutLovelace: datum.prizePoolLovelace.toString(),
       },
@@ -509,7 +509,7 @@ export class EscrowService {
       },
       metadata: {
         action: 'refund-ticket',
-        app: 'outcome-draw-escrow',
+        app: 'cardano-pick-vault',
         marketId: params.marketId,
         payoutLovelace: ticket.depositLovelace.toString(),
         ticketIndex: String(ticketIndex),

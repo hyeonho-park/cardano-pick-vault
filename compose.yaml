@@ -2,20 +2,20 @@ services:
   postgres:
     build:
       context: ./docker/postgres
-    container_name: outcome-draw-escrow-postgres
+    container_name: cardano-pick-vault-postgres
     environment:
-      POSTGRES_DB: outcome_draw_escrow
+      POSTGRES_DB: cardano_pick_vault
       POSTGRES_USER: outcome
       POSTGRES_PASSWORD: outcome
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U outcome -d outcome_draw_escrow"]
+      test: ["CMD-SHELL", "pg_isready -U outcome -d cardano_pick_vault"]
       interval: 5s
       timeout: 3s
       retries: 10
     ports:
       - "54329:5432"
     volumes:
-      - outcome_draw_escrow_pgdata:/var/lib/postgresql/data
+      - cardano_pick_vault_pgdata:/var/lib/postgresql/data
 
 volumes:
-  outcome_draw_escrow_pgdata:
+  cardano_pick_vault_pgdata:

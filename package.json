@@ -1,5 +1,5 @@
 {
-  "name": "outcome-draw-escrow",
+  "name": "cardano-pick-vault",
   "version": "0.1.0",
   "private": true,
   "scripts": {
